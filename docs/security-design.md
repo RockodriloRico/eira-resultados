@@ -171,7 +171,7 @@ Cada emisión de PIN para un reto real ejecuta:
 - **IAM:** el rol solo puede actualizar esos dos atributos en `Patients` (condición `dynamodb:Attributes` con `ForAllValues:StringEquals` y `dynamodb:ReturnValues` = `NONE`). `TransactWriteItems` evalúa los permisos de `UpdateItem`/`PutItem` de cada elemento.
 - **Cota de fuerza bruta por expediente:** 5 emisiones por ventana × 5 intentos por reto = 25 intentos por ventana, es decir, una probabilidad de acierto ≤ 25 / 10⁶ por ventana y por expediente, además de los límites por IP.
 
-#### Pruebas previstas (etapa 3, DynamoDB Local y reloj simulado)
+#### Pruebas (implementadas en la etapa 2 en `access.integration.test.ts`, DynamoDB Local)
 
 - 20 `request` concurrentes para un expediente → exactamente 5 retos reales, 5 SMS en el mock y `pinRequestCount == 5`.
 - 10 `request` y 10 `resend` concurrentes → como máximo 5 emisiones en total.
@@ -220,10 +220,10 @@ Si los datos no coinciden (o el expediente está deshabilitado o sin cupo), se c
 
 ### 2.4 Pruebas
 
-Implementadas en la etapa 2 (`backend/tests/integration/access.integration.test.ts`); la prueba estadística de tiempos sigue pendiente:
+Implementadas en la etapa 2 (`backend/tests/integration/access.integration.test.ts`); la prueba estadística de tiempos se implementó en la etapa 3 ([timing-study.md](timing-study.md)):
 
 - Igualdad estricta de status, encabezados y cuerpo (salvo `challengeId`) entre los casos inexistente, no coincidente, deshabilitado, límite alcanzado y válido.
-- Prueba estadística de tiempos: distribuciones de N solicitudes por caso, con diferencia de medianas menor a un umbral.
+- Prueba estadística de tiempos: piso de 1000 ms, p95, Mann-Whitney e intervalo de equivalencia de ±25 ms (metodología en [timing-study.md](timing-study.md)).
 - Comportamiento de `verify`/`resend` idéntico entre señuelo y real con PIN incorrecto.
 
 ---

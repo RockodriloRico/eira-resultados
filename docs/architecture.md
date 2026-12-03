@@ -2,7 +2,7 @@
 
 EIRA Resultados entrega resultados de Papanicolaou de forma digital, segura y trazable para EIRA Movimiento Rosa A.C.
 
-> Estado: etapa 1 (infraestructura definida en `infrastructure/template.yaml`, **sin desplegar**). Las Lambdas son esqueletos que responden `501`; la lógica de negocio empieza en la etapa 2.
+> Estado: etapas 0–3 completadas, **sin desplegar**. La lógica de negocio está implementada y probada en local; la infraestructura está definida en `infrastructure/template.yaml` y el despliegue en `demo` requiere una autorización expresa e independiente ([runbook-deploy.md](runbook-deploy.md)).
 
 ## Componentes
 

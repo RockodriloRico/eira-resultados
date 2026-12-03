@@ -2,8 +2,10 @@
 
 Plataforma de entrega digital segura y trazable de resultados para EIRA Movimiento Rosa A.C.
 
-> **Estado: etapa 0 — estructura base.** Aún no hay endpoints, infraestructura ni flujo de acceso implementados.
-> El proyecto usa exclusivamente **datos sintéticos** y **no despliega recursos en AWS**.
+> **Estado: etapas 0–3 completadas, sin desplegar.** El MVP funciona en local y los artefactos de despliegue
+> (plantilla SAM, `config.json`, Cognito con PKCE, observabilidad y pipeline) están listos, pero **nada está
+> desplegado en AWS**. El primer despliegue, en `demo`, requiere una autorización expresa e independiente.
+> El proyecto usa exclusivamente **datos sintéticos**.
 
 ## Estructura
 
@@ -43,21 +45,33 @@ no usa AWS ni credenciales.
 
 ## Documentación
 
+- [Índice de documentación](docs/README.md)
 - [Arquitectura](docs/architecture.md)
 - [Modelo de datos](docs/data-model.md)
+- [Runbook de despliegue](docs/runbook-deploy.md) (propuesto, sin ejecutar)
 - [Decisiones (ADR)](docs/adr/)
 
 ## Plan por etapas
 
-| Etapa | Alcance                                              | Estado      |
-| ----- | ---------------------------------------------------- | ----------- |
-| 0     | Estructura base, lint, pruebas, CI                   | Completada  |
-| 1     | Plantilla AWS SAM (sin desplegar)                    | En revisión |
-| 2     | Núcleo de seguridad (PIN, HMAC, SMS mock)            | Pendiente   |
-| 3     | API de paciente                                      | Pendiente   |
-| 4     | Frontend de paciente                                 | Pendiente   |
-| 5     | Administración (Cognito)                             | Pendiente   |
-| 6     | Observabilidad, datos sintéticos, modelo de amenazas | Pendiente   |
+| Etapa | Alcance                                                                                     | Estado             |
+| ----- | ------------------------------------------------------------------------------------------- | ------------------ |
+| 0     | Estructura base, lint, pruebas, CI                                                          | Completada (PR #1) |
+| 1     | Plantilla AWS SAM sin desplegar, esqueletos Lambda, DynamoDB Local                          | Completada (PR #2) |
+| 2     | Lógica de negocio, PIN, sesiones, descarga, administración, frontend y demo local           | Completada (PR #3) |
+| 3     | Preparación para despliegue e integración con AWS (Cognito en frontend, observabilidad, CD) | Completada (PR #5) |
+
+La corrección de seguridad posterior (PR #6) actualizó `cross-spawn` a 7.1.0 por
+[GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m); solo es dependencia de desarrollo de `eslint`.
+
+Ninguna etapa ha desplegado recursos en AWS. Pendiente:
+
+- **Primer despliegue en `demo`:** requiere autorización expresa e independiente, además de crear antes el proveedor
+  OIDC, los roles por fase y los environments ([deploy-pipeline.md](docs/deploy-pipeline.md)).
+- **SMS real:** sin proveedor; `demo` usa `MockSmsProvider` y `prod` no es funcional para pacientes hasta integrar
+  `AwsSnsSmsProvider` en una etapa posterior.
+- **Validación en AWS:** Cognito (PKCE, TOTP, grupo `admins`), las URL firmadas de S3, la política del tema SNS,
+  el WAF, el pipeline y la prueba de tiempos solo se han probado en local o con simulaciones
+  ([runbook-deploy.md](docs/runbook-deploy.md)).
 
 ## Licencia
 
