@@ -8,7 +8,7 @@
 | [data-model.md](data-model.md)             | Patrones de acceso y justificación de las tablas DynamoDB                  |
 | [frontend-config.md](frontend-config.md)   | `config.json` por entorno: formato, generación y validaciones              |
 | [observability.md](observability.md)       | Alarmas, métricas, dashboard, registro de cumplimiento y costos            |
-| [deploy-pipeline.md](deploy-pipeline.md)   | Pipeline GitHub OIDC propuesto, rol, environments y procedimiento          |
+| [deploy-pipeline.md](deploy-pipeline.md)   | Pipeline GitHub OIDC propuesto, roles, environments y procedimiento        |
 | [runbook-deploy.md](runbook-deploy.md)     | Runbook de despliegue, smoke tests, seed y `ManageApiGatewayAccountRole`   |
 | [runbook-rollback.md](runbook-rollback.md) | Runbook de rollback                                                        |
 | [costs.md](costs.md)                       | Costos estimados por servicio y entorno                                    |
