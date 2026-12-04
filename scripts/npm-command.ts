@@ -23,3 +23,13 @@ export function npmCommand(
   // Fuera de `npm run` (p. ej. `node scripts/demo.ts`): cmd.exe resuelve npm.cmd. Argumentos fijos.
   return { command: ['npm', ...args].join(' '), args: [], options: { shell: true } };
 }
+
+// En Windows child.kill() solo termina el proceso npm y deja vivos sus hijos (vite, node start.ts).
+// taskkill /T termina el árbol completo. En Linux/macOS se mantiene child.kill('SIGTERM') (undefined).
+export function stopTreeCommand(
+  pid: number,
+  platform: NodeJS.Platform = process.platform,
+): { command: string; args: string[] } | undefined {
+  if (platform !== 'win32') return undefined;
+  return { command: 'taskkill', args: ['/pid', String(pid), '/T', '/F'] };
+}

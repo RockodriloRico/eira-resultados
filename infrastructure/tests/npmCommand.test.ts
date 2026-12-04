@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
-import { npmCommand } from '../../scripts/npm-command.ts';
+import { npmCommand, stopTreeCommand } from '../../scripts/npm-command.ts';
 
 const WIN_NODE = 'C:\\Program Files\\nodejs\\node.exe';
 const WIN_NPM_CLI = 'C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js';
@@ -41,5 +41,19 @@ describe('npmCommand (scripts/demo.ts)', () => {
     const result = spawnSync(npm.command, npm.args, { ...npm.options, encoding: 'utf8' });
     expect(result.status).toBe(0);
     expect(result.stdout.trim()).toMatch(/^\d+\.\d+\.\d+/);
+  });
+});
+
+describe('stopTreeCommand (scripts/demo.ts)', () => {
+  it('Windows: taskkill /T termina npm y sus hijos (vite, API)', () => {
+    expect(stopTreeCommand(4321, 'win32')).toEqual({
+      command: 'taskkill',
+      args: ['/pid', '4321', '/T', '/F'],
+    });
+  });
+
+  it('Linux/macOS: sin cambios, se usa child.kill("SIGTERM")', () => {
+    expect(stopTreeCommand(4321, 'linux')).toBeUndefined();
+    expect(stopTreeCommand(4321, 'darwin')).toBeUndefined();
   });
 });
