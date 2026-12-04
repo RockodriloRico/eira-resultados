@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DeleteTableCommand } from '@aws-sdk/client-dynamodb';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
@@ -136,7 +137,7 @@ describe('servidor local de demostración', () => {
 
 describe('paquetes Lambda', () => {
   it('no contienen el servidor local ni la identidad administrativa sintética', async () => {
-    const distDir = new URL('../../dist', import.meta.url).pathname;
+    const distDir = fileURLToPath(new URL('../../dist', import.meta.url));
     const files = (await readdir(distDir).catch(() => [])).filter((f) => f.endsWith('.mjs'));
     expect(files.length, 'ejecuta npm run build -w @eira/backend').toBeGreaterThan(0);
     for (const f of files) {

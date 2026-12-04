@@ -6,6 +6,7 @@ import {
   type CreateTableCommandInput,
 } from '@aws-sdk/client-dynamodb';
 import { loadTemplate, resourcesOfType, subStage } from '../tests/cfn.ts';
+import { isEntryPoint } from './entryPoint.ts';
 
 // Solo DynamoDB Local: endpoint 127.0.0.1 y credenciales ficticias que DynamoDB Local acepta.
 // Nunca apunta a AWS ni lee perfiles o credenciales del equipo.
@@ -77,7 +78,7 @@ export async function createLocalTables(
   return created;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isEntryPoint(import.meta.url)) {
   const client = localClient();
   await waitForLocal(client);
   const created = await createLocalTables(client);

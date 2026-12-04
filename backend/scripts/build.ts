@@ -2,11 +2,10 @@
 import { build } from 'esbuild';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { backendBuildPaths } from './paths.ts';
 
 // Empaqueta cada handler como ESM para Lambda nodejs24.x (arm64). Uso: npm run build -w @eira/backend
-const root = new URL('..', import.meta.url).pathname;
-const handlersDir = join(root, 'src', 'handlers');
-const outdir = join(root, 'dist');
+const { handlersDir, outdir } = backendBuildPaths(import.meta.url);
 
 const entryPoints = (await readdir(handlersDir))
   .filter((file) => file.endsWith('.ts'))
